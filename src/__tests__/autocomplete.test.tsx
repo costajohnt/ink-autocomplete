@@ -43,7 +43,7 @@ const waitFor = async (
   {timeout = 3000, interval = 15}: {timeout?: number; interval?: number} = {},
 ): Promise<void> => {
   const start = Date.now();
-  const check = () => {
+  const isMet = () => {
     try {
       return isConditionMet();
     } catch {
@@ -52,7 +52,7 @@ const waitFor = async (
   };
 
   while (Date.now() - start < timeout) {
-    if (check()) {
+    if (isMet()) {
       await delay(interval); // let post-commit passive effects flush
       return;
     }
@@ -60,7 +60,7 @@ const waitFor = async (
     await delay(interval);
   }
 
-  if (check()) {
+  if (isMet()) {
     return;
   }
 
@@ -303,9 +303,9 @@ describe('Autocomplete', () => {
   });
 
   it('shows scroll indicators', async () => {
-    const manyOptions: Option[] = Array.from({length: 20}, (_, i) => ({
-      label: `Option ${i + 1}`,
-      value: `option-${i + 1}`,
+    const manyOptions: Option[] = Array.from({length: 20}, (_, index) => ({
+      label: `Option ${index + 1}`,
+      value: `option-${index + 1}`,
     }));
 
     const {lastFrame, stdin} = render(
@@ -724,7 +724,7 @@ describe('Autocomplete', () => {
     // while React/Ink keep scheduling on setImmediate.
     vi.useFakeTimers({toFake: ['setTimeout', 'clearTimeout']});
     const flush = async () => {
-      for (let i = 0; i < 20; i++) {
+      for (let index = 0; index < 20; index++) {
         await new Promise(resolve => {
           setImmediate(resolve);
         });

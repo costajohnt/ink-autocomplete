@@ -22,14 +22,14 @@ export function collapseIndices(indices: number[]): MatchRange[] {
   let start = indices[0]!;
   let previous = start;
 
-  for (let i = 1; i < indices.length; i++) {
-    const idx = indices[i]!;
-    if (idx === previous + 1) {
-      previous = idx;
+  for (let index = 1; index < indices.length; index++) {
+    const position = indices[index]!;
+    if (position === previous + 1) {
+      previous = position;
     } else {
       ranges.push({start, end: previous + 1});
-      start = idx;
-      previous = idx;
+      start = position;
+      previous = position;
     }
   }
 
@@ -53,12 +53,12 @@ function isCamelCaseBoundary(label: string, index: number): boolean {
   }
 
   const previous = label[index - 1]!;
-  const curr = label[index]!;
+  const current = label[index]!;
   return (
     // lowercase -> uppercase
-    (previous >= 'a' && previous <= 'z' && curr >= 'A' && curr <= 'Z')
+    (previous >= 'a' && previous <= 'z' && current >= 'A' && current <= 'Z')
     // non-digit -> digit
-    || ((previous < '0' || previous > '9') && curr >= '0' && curr <= '9')
+    || ((previous < '0' || previous > '9') && current >= '0' && current <= '9')
   );
 }
 
@@ -95,8 +95,8 @@ function scoreIndices(indices: number[], label: string): number {
 
   // Gap penalty
   if (indices.length > 1) {
-    for (let i = 1; i < indices.length; i++) {
-      const gap = indices[i]! - indices[i - 1]! - 1;
+    for (let index = 1; index < indices.length; index++) {
+      const gap = indices[index]! - indices[index - 1]! - 1;
       if (!(gap > 0)) {
         continue;
       }
