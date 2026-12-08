@@ -127,8 +127,8 @@ export function Autocomplete({
           )}
 
           {/* Options */}
-          {!state.isLoading && !hasError && visibleOptions.map((match, i) => {
-            const actualIndex = state.visibleFromIndex + i;
+          {!state.isLoading && !hasError && visibleOptions.map((match, index) => {
+            const actualIndex = state.visibleFromIndex + index;
             return (
               <AutocompleteOption
                 key={match.option.value}

@@ -365,10 +365,10 @@ export type UseAutocompleteStateOptions = {
   options: OptionsSource;
   defaultValue?: string;
   visibleOptionCount?: number;
-  debounceMs?: number;
-  onChange?: (value: string) => void;
-  onSelect?: (value: string, option?: Option) => void;
-  onError?: (error: Error) => void;
+  debounceMs?: number | undefined;
+  onChange?: ((value: string) => void) | undefined;
+  onSelect?: ((value: string, option?: Option) => void) | undefined;
+  onError?: ((error: Error) => void) | undefined;
 };
 
 export function useAutocompleteState(options_: UseAutocompleteStateOptions) {

@@ -150,8 +150,8 @@ describe('fuzzyFilter', () => {
   it('sorts by score descending', () => {
     const results = fuzzyFilter('grap', options);
     expect(results.length).toBeGreaterThanOrEqual(2);
-    for (let i = 1; i < results.length; i++) {
-      expect(results[i - 1]!.score).toBeGreaterThanOrEqual(results[i]!.score);
+    for (let index = 1; index < results.length; index++) {
+      expect(results[index - 1]!.score).toBeGreaterThanOrEqual(results[index]!.score);
     }
   });
 
